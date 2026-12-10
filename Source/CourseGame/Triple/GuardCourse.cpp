@@ -39,7 +39,7 @@ void AGuardCourseController::ApplyObservation(AActor* T,bool Visible,float Now){
  const bool Alive=H&&H->GetHealth()>0;
  Visible=Visible&&IsValid(T);
  if(Visible){LastSeen=Now;LastSeenPosition=T->GetActorLocation();BB->SetValueAsObject(TEXT("TargetActor"),T);}
- 
+
  // LAB09_LOSS_BEGIN
  if(!Visible)BB->ClearValue(TEXT("TargetActor"));
  const bool Recent=!Visible&&Now-LastSeen<LossTimeout;
@@ -64,9 +64,10 @@ void AGuardCourseController::TryAttack(){
 }
 void AGuardCourseController::CancelAction(){
  // LAB09_CANCEL_BEGIN
- // TODO: clear FireTimer with GetWorldTimerManager().ClearTimer.
- // Count active cancellations and consume/stop the runner's movement.
-
+ const bool Active=IsFiring();
+ GetWorldTimerManager().ClearTimer(FireTimer);
+ if(auto* R=Cast<ARunnerCharacter>(GetPawn())){R->ConsumeMovementInputVector();R->GetCharacterMovement()->StopMovementImmediately();}
+ if(Active)++CancelCount;
  // LAB09_CANCEL_END
 }
 bool AGuardCourseController::IsFiring()const{return GetWorld()&&GetWorld()->GetTimerManager().TimerExists(FireTimer);}
