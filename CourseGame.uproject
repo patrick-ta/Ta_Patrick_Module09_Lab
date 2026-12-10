@@ -1,0 +1,50 @@
+{
+  "EngineAssociation": "5.8",
+  "Plugins": [
+    {
+      "Enabled": true,
+      "Name": "Paper2D"
+    },
+    {
+      "Enabled": true,
+      "Name": "EnhancedInput"
+    },
+    {
+      "Enabled": true,
+      "Name": "PythonScriptPlugin",
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Enabled": true,
+      "Name": "EditorScriptingUtilities",
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "AndroidFileServer",
+      "Enabled": false
+    },
+    {
+      "Name": "ACLPlugin",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Type": "Runtime",
+      "Name": "CourseGame",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Type": "Editor",
+      "Name": "CourseGameEditor",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Description": "Week 05 Instructor Solution",
+  "FileVersion": 3,
+  "Category": "Education"
+}

@@ -1,0 +1,35 @@
+MODULE 09 - Student Starter
+Built for Unreal Engine 5.8.4 on Windows. Source included for rebuilding.
+Extract the entire ZIP to a writable local folder before opening CourseGame.uproject.
+Do not open from inside a ZIP. No separate build kit or asset download is required.
+
+This is the independent-lab starting checkpoint, with earlier modules complete and the current lab TODOs deliberately unfinished.
+Original workbook: individual activity page 19 (PDF page number).
+Read the accompanying Module_09_Lab.pdf. It maps that activity to these exact files.
+
+1. Open CourseGame.uproject. Map L_Module09 loads automatically.
+2. Click Play, click the viewport, press Enter to start.
+3. A/D move, Space jump, J fire. O toggle wall; B disable guards; N destroy player target; R respawn; P switch FSM/Behavior Tree.
+4. Stop Play and close Unreal before changing C++ and rebuilding.
+5. In PowerShell in this CourseGame folder:
+   .\Build.ps1 -EngineRoot 'D:\UEFN\UE_5.8'
+   (Change the engine folder to match your machine.)
+6. Reopen and repeat the manual evidence checks in the lab PDF.
+7. Automated check: .\Verify.ps1 -EngineRoot 'D:\UEFN\UE_5.8' -Baseline
+   Starter baseline only checks the supplied checkpoint. Once you implement the lab,
+   run Verify.ps1 WITHOUT -Baseline. The completed acceptance suite must pass.
+
+EDIT THESE C++ LAB REGIONS under Source/CourseGame/Triple:
+GuardCourse.cpp: LAB09_LOSS and LAB09_CANCEL; TripleFramework.cpp: LAB09_FIXTURES.
+Do not edit the verification harness to make your implementation pass.
+Widget layout: Content/Course/Module08/WBP_HUD and WBP_Pause (Widget Blueprints).
+AI graph: Content/Course/Module09/BT_Guard and BB_Guard.
+GameMode: Content/Course/Module09/BP_Module09Mode.
+C++ is the behavior; Widget Blueprints supply editable layout, and BT_Guard is a real tree.
+
+The menu deliberately gates local gameplay input while world time continues.
+Module 9 patrol is flat X-axis movement constrained to Y=0, not jumping navigation.
+Module 10 rooms are a bounded horizontal chain. Seed varies room type; graph validation
+does not prove physical traversability. Test the real player through the connectors.
+F5 saves inventory; F9 loads. The separate TripleCourse_Backpack slot preserves Week 7 saves.
+Gamepad routes exist, but physical gamepad hardware was not tested in this package.
