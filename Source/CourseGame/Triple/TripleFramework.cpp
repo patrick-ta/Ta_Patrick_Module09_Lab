@@ -128,14 +128,16 @@ AGuardCourseController* ATripleGameMode::SpawnGuard(float X){
 }
 void ATripleGameMode::AddGuardFixtures(){
  // LAB09_FIXTURES_BEGIN
- // TODO: spawn a second guard at X=300 using SpawnGuard.
- // Create Occluder as an AActor, create a UStaticMeshComponent with NewObject,
- // assign it as RootComponent and AddInstanceComponent; load Cube.Cube from
- // /Engine/BasicShapes/Cube.Cube. Set scale (0.12,0.8,1.6), BlockAll profile,
- // RegisterComponent, and put Occluder at (390,0,96). O toggles this actor.
- // APIs: SpawnActor<AActor>, SetRootComponent, SetStaticMesh,
- // SetWorldScale3D, SetCollisionProfileName, SetActorLocation.
-
+ SpawnGuard(300);
+ Occluder=GetWorld()->SpawnActor<AActor>();
+ auto* Wall=NewObject<UStaticMeshComponent>(Occluder);
+ Occluder->SetRootComponent(Wall);
+ Occluder->AddInstanceComponent(Wall);
+ Wall->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube")));
+ Wall->SetWorldScale3D(FVector(.12f,.8f,1.6f));
+ Wall->SetCollisionProfileName(TEXT("BlockAll"));
+ Wall->RegisterComponent();
+ Occluder->SetActorLocation(FVector(390,0,96));
  // LAB09_FIXTURES_END
 }
 void ATripleGameMode::ToggleOccluder(){if(IsValid(Occluder)){const bool Hide=!Occluder->IsHidden();Occluder->SetActorHiddenInGame(Hide);Occluder->SetActorEnableCollision(!Hide);}}
