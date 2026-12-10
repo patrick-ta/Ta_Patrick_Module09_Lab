@@ -39,13 +39,14 @@ void AGuardCourseController::ApplyObservation(AActor* T,bool Visible,float Now){
  const bool Alive=H&&H->GetHealth()>0;
  Visible=Visible&&IsValid(T);
  if(Visible){LastSeen=Now;LastSeenPosition=T->GetActorLocation();BB->SetValueAsObject(TEXT("TargetActor"),T);}
+ 
  // LAB09_LOSS_BEGIN
- // TODO: clear TargetActor when not visible. Compute Recent from Now,
- // LastSeen and LossTimeout, then feed that value into ChooseState.
+ if(!Visible)BB->ClearValue(TEXT("TargetActor"));
+ const bool Recent=!Visible&&Now-LastSeen<LossTimeout;
  bVisible=Visible;
- const auto Next=ChooseState(Alive,bDisabled,Visible,false);
-
+ const auto Next=ChooseState(Alive,bDisabled,Visible,Recent);
  // LAB09_LOSS_END
+
  if(Next!=State){UE_LOG(LogTemp,Display,TEXT("M09_STATE agent=%s state=%d target=%s time=%.3f"),*GetName(),int32(Next),*GetNameSafe(BlackboardTarget()),Now);State=Next;}
  BB->SetValueAsBool(TEXT("Disabled"),State==EGuardCourseState::Disabled);
  BB->SetValueAsBool(TEXT("CanAttack"),State==EGuardCourseState::Engage);
